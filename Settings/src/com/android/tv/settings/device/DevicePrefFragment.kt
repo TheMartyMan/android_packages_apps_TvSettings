@@ -52,6 +52,7 @@ import com.android.tv.settings.customization.CustomizationConstants
 import com.android.tv.settings.customization.Partner
 import com.android.tv.settings.customization.PartnerPreferencesMerger
 import com.android.tv.settings.device.eco.PowerAndEnergyFragment
+import com.android.tv.settings.device.tanix.TanixHardware
 import com.android.tv.settings.inputmethod.InputMethodHelper
 import com.android.tv.settings.overlay.FlavorUtils
 import com.android.tv.settings.privacy.PrivacyToggle
@@ -169,6 +170,7 @@ open class DevicePrefFragment : SettingsPreferenceFragment(), LongClickPreferenc
         hideIfIntentUnhandled(findPreference(KEY_HOME_SETTINGS))
         hideIfIntentUnhandled(findPreference(KEY_CAST_SETTINGS))
         hideIfIntentUnhandled(findPreference(KEY_USAGE))
+        findPreference<Preference>(KEY_DEVICE_SETTINGS)?.isVisible = TanixHardware.isSupported()
         viewLifecycleOwner.lifecycleScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 updateInternalSettings()
@@ -454,6 +456,8 @@ open class DevicePrefFragment : SettingsPreferenceFragment(), LongClickPreferenc
         private const val KEY_SOUNDS_SWITCH = "sound_effects_switch"
         private const val KEY_GOOGLE_SETTINGS = "google_settings"
         private const val KEY_HOME_SETTINGS = "home"
+        // Tanix W2 device settings (front panel, mouse, USB 2.0 port mode, root); see device/tanix
+        private const val KEY_DEVICE_SETTINGS = "device_settings"
         private const val KEY_REBOOT = "reboot"
         private const val KEY_MIC = "microphone"
         private const val KEY_CAMERA = "camera"

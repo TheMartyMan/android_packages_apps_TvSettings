@@ -110,4 +110,9 @@
         android:key="reboot"
         android:title="@string/restart_button_label"
         android:fragment="com.android.tv.settings.about.RebootConfirmFragment" />
+    <Preference
+        android:fragment="com.android.tv.settings.device.tanix.TanixDeviceFragment"
+        android:icon="@drawable/ic_tanix_device"
+        android:key="device_settings"
+        android:title="@string/tanix_device_settings"/>
 </PreferenceScreen>
